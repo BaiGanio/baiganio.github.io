@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# Me
+docs/
+
 # Node
 /node_modules
 npm-debug.log
