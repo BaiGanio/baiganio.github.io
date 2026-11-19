@@ -409,16 +409,6 @@
         "build": {
           "build/net8.0/xunit.runner.visualstudio.props": {}
         }
-      },
-      "L01.Core/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v10.0",
-        "compile": {
-          "bin/placeholder/L01.Core.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/L01.Core.dll": {}
-        }
       }
     }
   },
@@ -952,16 +942,10 @@
         "xunit.runner.visualstudio.3.1.4.nupkg.sha512",
         "xunit.runner.visualstudio.nuspec"
       ]
-    },
-    "L01.Core/1.0.0": {
-      "type": "project",
-      "path": "../L01.Core/L01.Core.csproj",
-      "msbuildProject": "../L01.Core/L01.Core.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "L01.Core >= 1.0.0",
       "Microsoft.Extensions.TimeProvider.Testing >= 10.10.0",
       "Microsoft.NET.Test.Sdk >= 17.14.1",
       "coverlet.collector >= 6.0.4",
@@ -994,11 +978,7 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {
-            "/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/L01.Core.csproj": {
-              "projectPath": "/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/L01.Core.csproj"
-            }
-          }
+          "projectReferences": {}
         }
       },
       "warningProperties": {

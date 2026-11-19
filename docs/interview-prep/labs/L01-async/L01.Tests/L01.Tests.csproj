@@ -19,8 +19,4 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\L01.Core\L01.Core.csproj" />
-  </ItemGroup>
-
 </Project>
