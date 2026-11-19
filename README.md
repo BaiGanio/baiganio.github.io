@@ -7,7 +7,7 @@
 ## _Getting started (local environment setup)_
 - [x] Execute `node -v` to check your current <a href="https://nodejs.org" target="_blank">Node.js</a> version
 - [x] Run `npm install`
-- [x] Execite `ng v` to see project current [Angular CLI](https://angular.io/cli) & [TypeScript](https://www.typescriptlang.org/) versions
+- [x] Execute `ng v` to see project current [Angular CLI](https://angular.io/cli) & [TypeScript](https://www.typescriptlang.org/) versions
 - [x] Run 
 - `npm run start:test` to work directly with [https://test-bgapi.azurewebsites.net/](https://test-bgapi.azurewebsites.net/) 
 - `npm run start` or alternatively `ng serve -c=local -o` if you have [BGAPI]() project locally  
@@ -55,7 +55,7 @@ _Check this [Unit-Testing-Setup-in-Angular](https://github.com/BaiGanio/baiganio
 ---
 ## _Running lint_ 
 - [x] Run `npm run lint` to check if the set of rules is covered.
-  - Do linting before pushing to `master` or openning a `pull-request`
+  - Do linting before pushing to `master` or opening a `pull-request`
 - `Build Pipeline` breaks if linting fails.
 ---
 ## _Further help & Issues_

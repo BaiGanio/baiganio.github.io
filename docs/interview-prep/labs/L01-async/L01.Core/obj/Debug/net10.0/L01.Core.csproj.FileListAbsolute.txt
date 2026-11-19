@@ -1,0 +1,12 @@
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/bin/Debug/net10.0/L01.Core.deps.json
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/bin/Debug/net10.0/L01.Core.dll
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/bin/Debug/net10.0/L01.Core.pdb
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/L01.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/L01.Core.AssemblyInfoInputs.cache
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/L01.Core.AssemblyInfo.cs
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/L01.Core.csproj.CoreCompileInputs.cache
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/L01.Core.sourcelink.json
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/L01.Core.dll
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/refint/L01.Core.dll
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/L01.Core.pdb
+/Users/lk/Projects/BaiGanio/baiganio.github.io/docs/interview-prep/labs/L01-async/L01.Core/obj/Debug/net10.0/ref/L01.Core.dll
