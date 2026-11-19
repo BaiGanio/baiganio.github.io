@@ -1,4 +1,6 @@
-import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom, inject, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
+import { provideOAuthClient } from 'angular-oauth2-oidc';
+import { AuthService } from './@services/auth.service';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient, withFetch } from '@angular/common/http'; // Added for 2025 API standards
 import { provideAnimations } from '@angular/platform-browser/animations';
@@ -17,6 +19,10 @@ export const appConfig: ApplicationConfig = {
     
     // Best for 2025: Uses the modern 'fetch' API instead of old XHR
     provideHttpClient(withFetch()), 
+
+    // Keycloak login. BackendService adds the token to BGAPI calls.
+    provideOAuthClient(),
+    provideAppInitializer(() => inject(AuthService).init()),
     
     // Async animations to keep your 'Initial Bundle' under that 1MB budget
     provideAnimations(), // <-- correct

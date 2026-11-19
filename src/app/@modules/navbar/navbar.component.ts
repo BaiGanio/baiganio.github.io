@@ -3,6 +3,7 @@ import { RouterModule, RouterOutlet } from '@angular/router';
 import { AngularMaterialModule } from '../../@core/angular-material.module';
 import { FooterComponent } from '../../@components/footer/footer.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AuthService } from '../../@services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -17,7 +18,7 @@ export class NavbarComponent implements OnInit {
   reportIssueModalVisibility = false;
   locationData: any;
   welcomeText = '';
-  constructor(public translate: TranslateService) { 
+  constructor(public translate: TranslateService, private authService: AuthService) { 
     translate.addLangs(['en', 'bg']); 
     translate.setFallbackLang('en'); 
     const saved = localStorage.getItem('lang'); 
@@ -40,12 +41,8 @@ export class NavbarComponent implements OnInit {
   }
   switchLang(lang: string) { this.translate.use(lang); localStorage.setItem('lang', lang); }
   isUserLogged(): boolean {
-    return false;
-    //return this.authService.isAuthenticated();
+    return this.authService.isAuthenticated();
   }
 
-  logOut() {
-    // this.userDataService.logout();
-    // this.router.navigate(['/login']);
-  }
+  logOut() { this.authService.logout(); }
 }

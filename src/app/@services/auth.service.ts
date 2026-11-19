@@ -1,63 +1,54 @@
 import { EventEmitter, Injectable } from '@angular/core';
+import { OAuthService } from 'angular-oauth2-oidc';
+import { authConfig } from '../@core/auth.config';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  roles: string[] = [];
-  authToken: string | null = null;
-  private readonly tokenKeyName = 'bgut';
-  private uToken: any;
-  get userToken() { return this.uToken; }
-  set userToken(token) {
-    if (token && token.access_token) {
-      this.uToken = token.access_token;
-    } else {
-      this.uToken = token;
+  public authEmitter: EventEmitter<boolean> = new EventEmitter<boolean>();
+
+  constructor(private oauth: OAuthService) {
+    this.oauth.configure(authConfig);
+    this.oauth.events.subscribe(() => this.authEmitter.emit(this.isAuthenticated()));
+  }
+
+  /** Runs once at app start: reads Keycloak settings and finishes a login that just came back. */
+  async init(): Promise<void> {
+    try {
+      await this.oauth.loadDiscoveryDocumentAndTryLogin();
+      this.oauth.setupAutomaticSilentRefresh();
+    } catch (err) {
+      // Keycloak is down or unreachable. The site still works, just logged out.
+      console.warn('Auth init failed', err);
     }
   }
 
-  public authEmitter: EventEmitter<boolean> = new EventEmitter<boolean>();
+  login(): void { this.oauth.initCodeFlow(); }
 
-  constructor() {
-    this.userToken = sessionStorage.getItem(this.tokenKeyName);
+  /** Opens the Keycloak sign-up page. */
+  register(): void { this.oauth.initCodeFlow('', { prompt: 'create' }); }
+
+  logout(): void { this.oauth.logOut(); }
+
+  get userToken(): string | null {
+    return this.oauth.hasValidAccessToken() ? this.oauth.getAccessToken() : null;
   }
 
-  setUserTokenAndRemember(token: any) {
-    this.clearUserToken();
-    this.userToken = token.access_token;
-    sessionStorage.setItem(this.tokenKeyName, this.userToken);
+  isAuthenticated(): boolean { return this.oauth.hasValidAccessToken(); }
+
+  decode(): any { return this.decodeToken(this.userToken); }
+
+  /** Roles on bgapi-api, from resource_access.bgapi-api.roles. */
+  get roles(): string[] {
+    return this.decode()?.resource_access?.[environment.auth.audience]?.roles ?? [];
   }
 
-  pickAuthenticationToken(): string | null { return this.authToken; }
-  pickUserToken(): string { return this.userToken; }
-
-  clearUserToken() {
-    this.userToken = null;
-    sessionStorage.removeItem(this.tokenKeyName);
+  isExpectedRole(allowedRoles: string[]): boolean {
+    if (!allowedRoles?.length) { return true; }
+    return this.roles.some(r => allowedRoles.includes(r));
   }
 
-  public isAuthenticated(): boolean {
-    const token = sessionStorage.getItem(this.tokenKeyName);
-    if (token === null) { return false; }
-    const decoded = this.decodeToken(token);
-    if (!decoded || !decoded.exp) { return !!decoded; }
-    return decoded.exp * 1000 > Date.now();
-  }
-
-  public decode() { return this.decodeToken(this.userToken); }
-
-  public isExpectedRole(allowedRoles: string[]): boolean {
-    if (allowedRoles == null || allowedRoles.length === 0) { return true; }
-    const token = sessionStorage.getItem(this.tokenKeyName);
-    if (token === null) { return false; }
-    const decodedToken = this.decodeToken(token);
-    if (!decodedToken) { return false; }
-    const role = decodedToken.role;
-    const roles: string[] = typeof role === 'string' ? [role] : (role || []);
-    this.roles = roles;
-    return roles.some(r => allowedRoles.includes(r));
-  }
-
-  // Small JWT payload reader (replaces @auth0/angular-jwt from the old app).
+  // Small JWT payload reader. It does not check the signature; BGAPI does that.
   private decodeToken(token: string | null): any {
     if (!token) { return null; }
     try {
