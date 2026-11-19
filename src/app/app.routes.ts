@@ -17,5 +17,10 @@ export const routes: Routes = [
     { path: 'register', component: RegisterComponent },
      { path: 'forgotten-password', component: ForgottenPasswordComponent },
     { path: 'bg-team', component: BgTeamComponent },
+    { path: 'subscriptions', loadChildren: () => import('./@modules/subscriptions/subscriptions.routes').then(m => m.SUBSCRIPTIONS_ROUTES) },
+    { path: 'teachers', loadChildren: () => import('./@modules/teachers/teachers.routes').then(m => m.TEACHERS_ROUTES) },
+    { path: 'bloggers', loadChildren: () => import('./@modules/bloggers/bloggers.routes').then(m => m.BLOGGERS_ROUTES) },
+    // Craftsman: open only by URL (/craftsman). No navbar link on purpose.
+    { path: 'craftsman', loadComponent: () => import('./@modules/craftsman/craftsman-menu.component').then(m => m.CraftsmanMenuComponent) },
     { path: '**', component: NotFoundComponent }
 ];

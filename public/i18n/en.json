@@ -5,7 +5,10 @@
     "ABOUT": "About",
     "LOGIN": "Login",
     "REGISTER": "Register",
-    "WELCOME": "Welcome"
+    "WELCOME": "Welcome",
+    "SUBSCRIPTIONS": "Subscriptions",
+    "TEACHERS": "Teachers",
+    "BLOGGERS": "Bloggers"
   },
   "HOME": {
     "TITLE": "Welcome to Bai Ganio",

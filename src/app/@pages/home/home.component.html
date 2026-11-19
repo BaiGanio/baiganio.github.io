@@ -114,4 +114,30 @@
       </div>
     </div>
   </div>
+  <div class="fancy-wrapper">
+    <div class="row g-3">
+      <div *ngFor='let c of images; let i = index' class="col">
+        <div class="flip-card" [class.flipped]="flipStates[i]">
+          <div class="flip-card-inner"> 
+            <!-- FRONT -->
+            <div class="flip-card-front">
+              <img [src]="c.data" class="card-img-top img-thumbnail" alt="Sample image">
+              <br><br>
+              <h5>{{ c.name }}</h5>
+              <div class="card-footer">
+                <a class="more-text">info</a>
+                <button mat-raised-button class="flip-btn" (click)="toggleFlip(i)">></button> 
+              </div>
+            </div> 
+            <!-- BACK -->
+            <div class="flip-card-back">
+              <h3>{{ c.name }}</h3>
+              <p [innerHTML]="c.description"></p> 
+              <button mat-raised-button class="flip-btn" (click)="toggleFlip(i)">Back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
