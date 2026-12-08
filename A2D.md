@@ -1,0 +1,17 @@
+# Agents 2 Developer (A2D)
+
+A shared inbox from the AI agents to the developer. Work that comes from the
+platform (`BaiGanio/baiganio-platform`) or that was noticed off the current path is logged
+here, so a new session sees it. Delete an entry when it is done or becomes a GitHub issue.
+
+Format: topic headers, dated lines under them.
+
+---
+
+## Platform contract (from `docs/briefs/accounts.md`)
+
+- 2026-12-08 Login, logout and sign-up with `baiganio-web` (PKCE). Tokens in memory only. Plan A8, A15
+  (BaiGanio/baiganio-platform#11).
+- 2026-12-08 Profile page: `kc_action` buttons `UPDATE_PASSWORD`, `CONFIGURE_TOTP`, `delete_account`; names through
+  the Account API. Plan A16 (BaiGanio/baiganio-platform#13).
+- 2026-12-08 Footer links: `https://baiganio.github.io/legal/terms`, `/legal/privacy`. Plan A17, A19 (BaiGanio/baiganio-platform#14).
