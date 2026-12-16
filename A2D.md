@@ -14,4 +14,6 @@ Format: topic headers, dated lines under them.
   (BaiGanio/baiganio-platform#11).
 - 2026-12-08 Profile page: `kc_action` buttons `UPDATE_PASSWORD`, `CONFIGURE_TOTP`, `delete_account`; names through
   the Account API. Plan A16 (BaiGanio/baiganio-platform#13).
+- 2026-12-16 Delete account: a confirmed delete does not come back to the site (no `kc_action_status=success`).
+  Do not wait for it. Only a cancel comes back (`cancelled`). Plan A26 (BaiGanio/baiganio-platform#18).
 - 2026-12-08 Footer links: `https://baiganio.github.io/legal/terms`, `/legal/privacy`. Plan A17, A19 (BaiGanio/baiganio-platform#14).

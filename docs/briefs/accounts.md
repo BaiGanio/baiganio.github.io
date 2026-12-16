@@ -1,9 +1,9 @@
 # Brief: BaiGanio Account (website)
 
-> Status: APPROVED 2026-12-08. Copied from baiganio-platform `plans/accounts/brief-baiganio-web.md`. Do not edit it here.
+> Status: APPROVED 2026-12-08. Changed 2026-12-16 (#18). Copied from baiganio-platform `plans/accounts/brief-baiganio-web.md`. Do not edit it here.
 > To change it, open an issue in `BaiGanio/baiganio-platform` (template "Change request").
 > Master plan: baiganio-platform `plans/accounts/README.md` (private).
-> Issues: BaiGanio/baiganio-platform#11, #13, #14.
+> Issues: BaiGanio/baiganio-platform#11, #13, #14, #18.
 > This brief has all you need. You do not need the platform repo.
 
 ## Goal
@@ -26,6 +26,9 @@ A profile page lets them change password, set up 2FA and delete the account, all
 1. Login, logout and sign-up links with an OIDC library (PKCE). Tokens in memory, not in `localStorage`.
 2. Profile page with buttons. Each sends the normal login request plus `&kc_action=`:
    `UPDATE_PASSWORD`, `CONFIGURE_TOTP`, `delete_account`. On return, read `kc_action_status` and show the result.
+   Exception: a confirmed delete does not come back. Keycloak shows its own "User deleted successfully" page.
+   Do not wait for `kc_action_status=success` after a delete. A cancel comes back with `kc_action_status=cancelled`.
+   The next visit is a person with no session.
 3. First and last name: edit with the Account API.
 4. Footer: link the terms and privacy pages.
 
@@ -37,6 +40,7 @@ A profile page lets them change password, set up 2FA and delete the account, all
 ## Works when
 
 1. Sign up → email check → back on the site, signed in.
-2. Each profile button opens one Keycloak page and returns with `kc_action_status`.
-3. Delete account → signed out, login with the old email fails.
+2. Change password and 2FA open one Keycloak page and return with `kc_action_status`.
+   Delete account: cancel returns with `kc_action_status=cancelled`.
+3. Delete account confirmed → Keycloak page "User deleted successfully". Back on the site: signed out, login with the old email fails.
 4. No token in `localStorage` or `sessionStorage`.
